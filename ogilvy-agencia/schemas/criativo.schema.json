@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bezews/ogilvy/schemas/criativo.schema.json",
+  "title": "Criativo Ogilvy",
+  "description": "Contrato de saída do pipeline. Consumido pelos conectores de publicação (Instagram/Facebook).",
+  "type": "object",
+  "required": ["id", "cliente", "campanha", "status", "pecas"],
+  "properties": {
+    "id": { "type": "string", "description": "<cliente>-<AAAA-MM-DD>-<slug>" },
+    "cliente": { "type": "string" },
+    "campanha": { "type": "string" },
+    "objetivo": { "type": "string" },
+    "status": { "enum": ["rascunho", "em_revisao", "aprovado", "agendado", "publicado"] },
+    "aprovacao": {
+      "type": "object",
+      "properties": {
+        "aprovado_por": { "type": "string" },
+        "aprovado_em": { "type": "string", "format": "date-time" }
+      }
+    },
+    "pecas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "plataforma", "formato", "legenda", "midia"],
+        "properties": {
+          "id": { "type": "string" },
+          "plataforma": { "enum": ["instagram", "facebook"] },
+          "formato": { "enum": ["feed_imagem", "carrossel", "stories", "reels", "facebook_imagem", "facebook_video", "facebook_link"] },
+          "proporcao": { "enum": ["1:1", "4:5", "9:16", "16:9", "1.91:1"] },
+          "headline": { "type": "string" },
+          "legenda": { "type": "string", "maxLength": 2200 },
+          "cta": { "type": "string" },
+          "hashtags": { "type": "array", "items": { "type": "string" }, "maxItems": 30 },
+          "midia": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["tipo", "arquivo"],
+              "properties": {
+                "tipo": { "enum": ["imagem", "video"] },
+                "arquivo": { "type": "string", "description": "caminho relativo em campanhas/.../assets/" },
+                "alt_text": { "type": "string" },
+                "legenda_arquivo": { "type": "string", "description": ".srt opcional" },
+                "prompt_geracao": { "type": "string", "description": "prompt usado para gerar a mídia (rastreabilidade)" }
+              }
+            }
+          },
+          "agendamento": { "type": "string", "format": "date-time" },
+          "link_destino": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "revisao": {
+      "type": "object",
+      "properties": {
+        "resultado": { "enum": ["aprovado", "reprovado"] },
+        "pendencias": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+# mídia pesada gerada pelas campanhas (versionar só textos/manifestos)
+campanhas/**/assets/
+campanhas/**/*.mp4
+campanhas/**/*.mov
+campanhas/**/*.psd
